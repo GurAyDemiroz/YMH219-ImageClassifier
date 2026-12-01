@@ -22,8 +22,8 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Etiketli bir gör
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 - [ ] En az iki kategorili etiketli bir veri setiyle model eğitilecek
-- [ ] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek
-- [ ] Seçilen görüntü PictureBox'ta gösterilecek
+- [ ] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek (görüntü seçme hazır, tahmin yok)
+- [x] Seçilen görüntü PictureBox'ta gösterilecek: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
 - [ ] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek
 - [ ] Geçersiz/bulunamayan dosya veya model için hata mesajı verilecek
 

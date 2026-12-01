@@ -66,6 +66,7 @@ partial class Form1
         btnGoruntuSec.TabIndex = 1;
         btnGoruntuSec.Text = "Görüntü Seç";
         btnGoruntuSec.UseVisualStyleBackColor = true;
+        btnGoruntuSec.Click += btnGoruntuSec_Click;
         //
         // grpSonuc
         //
