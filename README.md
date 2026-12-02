@@ -73,6 +73,10 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [x] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek: tahmin edilen yemek, güven yüzdesi ve bir ilerleme çubuğu
 - [ ] Geçersiz/bulunamayan dosya veya model için hata mesajı verilecek (resim olmayan dosya ve bulunamayan model dosyası için mesaj veriliyor)
 
+İsteğe bağlı geliştirmeler:
+
+- [x] Tüm sınıfların olasılıkları büyükten küçüğe bir listede gösteriliyor
+
 ## Bilinen Sınırlamalar
 
 - ML.NET önceden eğitilmiş MobileNetV2 dosyasını indirirken hata verebiliyor. O zaman `mobilenet_v2.meta` dosyasını https://aka.ms/mlnet-resources/meta/mobilenet_v2.meta adresinden indirip `%TEMP%\MLNET\` klasörüne koymak gerekiyor.

@@ -74,5 +74,21 @@ public partial class Form1 : Form
         lblTahmin.Text = "Tahmin: " + sonuc.TahminEtiket;
         lblGuven.Text = "Güven: " + guven.ToString("P1");
         prgGuven.Value = (int)(guven * 100);
+        SkorlariListele(siniflandirici.Siniflar, sonuc.Skorlar);
+    }
+
+    void SkorlariListele(string[] siniflar, float[] skorlar)
+    {
+        string[] adlar = (string[])siniflar.Clone();
+        float[] siraliSkorlar = (float[])skorlar.Clone();
+        Array.Sort(siraliSkorlar, adlar);
+
+        lvSkorlar.Items.Clear();
+        for (int i = siraliSkorlar.Length - 1; i >= 0; i--)
+        {
+            ListViewItem satir = new ListViewItem(adlar[i]);
+            satir.SubItems.Add(siraliSkorlar[i].ToString("P1"));
+            lvSkorlar.Items.Add(satir);
+        }
     }
 }
