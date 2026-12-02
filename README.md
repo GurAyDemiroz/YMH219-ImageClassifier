@@ -13,6 +13,7 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Etiketli bir gör
 
 - `YMH219-ImageClassifier/` : Windows Forms uygulaması (görüntü seçme, tahmin)
 - `ModelEgitimi/` : modeli eğiten konsol uygulaması. `veri/` klasöründeki her alt klasörü bir sınıf (etiket) olarak okur.
+- `YMH219-ImageClassifier/Model/model.zip` : eğitilmiş model (22 MB). Uygulamayı çalıştırmak için veri setine ya da yeniden eğitime gerek yok.
 
 ## Veri Seti
 
@@ -46,16 +47,16 @@ Veri setinin kaynakları:
 Veri setini `veri/` klasörüne koyduktan sonra depo kökünde:
 
 ```
-dotnet run --project ModelEgitimi -- veri model.zip
+dotnet run --project ModelEgitimi -- veri YMH219-ImageClassifier/Model/model.zip
 ```
 
-Program sınıfları ve resim sayılarını yazar, resimlerin %20'sini teste ayırır, MobileNetV2 üzerinde 20 tur transfer öğrenme yapar, her turdan sonra test doğruluğunu gösterir ve sonunda modeli `model.zip` olarak kaydeder. Önceden eğitilmiş MobileNetV2 ağı ilk eğitimde internetten indirilir.
+Program sınıfları ve resim sayılarını yazar, resimlerin %20'sini teste ayırır, MobileNetV2 üzerinde 20 tur transfer öğrenme yapar, her turdan sonra test doğruluğunu gösterir ve sonunda modeli verilen yola kaydeder. Önceden eğitilmiş MobileNetV2 ağı ilk eğitimde internetten indirilir.
 
 ## Özellikler
 
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
-- [ ] En az iki kategorili etiketli bir veri setiyle model eğitilecek
+- [x] En az iki kategorili etiketli bir veri setiyle model eğitildi: 10 yemek, 4.896 resim, test doğruluğu %89,94
 - [ ] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek (görüntü seçme hazır, tahmin yok)
 - [x] Seçilen görüntü PictureBox'ta gösterilecek: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
 - [ ] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek
