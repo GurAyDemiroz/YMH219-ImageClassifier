@@ -41,6 +41,16 @@ Veri setinin kaynakları:
 2. `YMH219-ImageClassifier.slnx` dosyasını Visual Studio ile açın (.NET 10 SDK gerekli). NuGet paketleri ilk derlemede otomatik iner.
 3. F5 ile çalıştırın. Komut satırından çalıştırmak için `dotnet run --project YMH219-ImageClassifier` yazmanız yeterli.
 
+### Modeli Yeniden Eğitme
+
+Veri setini `veri/` klasörüne koyduktan sonra depo kökünde:
+
+```
+dotnet run --project ModelEgitimi -- veri model.zip
+```
+
+Program sınıfları ve resim sayılarını yazar, resimlerin %20'sini teste ayırır, MobileNetV2 üzerinde 20 tur transfer öğrenme yapar, her turdan sonra test doğruluğunu gösterir ve sonunda modeli `model.zip` olarak kaydeder. Önceden eğitilmiş MobileNetV2 ağı ilk eğitimde internetten indirilir.
+
 ## Özellikler
 
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
