@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Veri seti (resimler depoya eklenmez, README > Veri Seti)
+veri/

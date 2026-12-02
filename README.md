@@ -6,7 +6,31 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Etiketli bir gör
 
 - C# / .NET 10
 - Windows Forms (`net10.0-windows`)
-- ML.NET (NuGet: `Microsoft.ML`)
+- ML.NET 6.0.0 (NuGet: `Microsoft.ML`, `Microsoft.ML.ImageAnalytics`, `Microsoft.ML.Vision`)
+- `SciSharp.TensorFlow.Redist` 2.10.0 (ML.NET'in görüntü sınıflandırma eğitimi TensorFlow kullanıyor)
+
+## Proje Yapısı
+
+- `YMH219-ImageClassifier/` : Windows Forms uygulaması (görüntü seçme, tahmin)
+- `ModelEgitimi/` : modeli eğiten konsol uygulaması. `veri/` klasöründeki her alt klasörü bir sınıf (etiket) olarak okur.
+
+## Veri Seti
+
+[TurkishFoods-25](https://huggingface.co/datasets/yunusserhat/TurkishFoods-25) veri setindeki 25 yemekten 10 tanesi kullanıldı: Baklava, Simit, Mantı, Lahmacun, Kebap, Yaprak sarma, Çiğ köfte, İçli köfte, Gözleme, Kuru fasulye (toplam 4.896 resim).
+
+Resimler bana ait olmadığı için depoya eklenmedi. Eğitimi tekrar yapmak için resimleri sınıf adlarıyla klasörlere ayırıp depo kökündeki `veri/` klasörüne koyun:
+
+```
+veri/
+  Baklava/
+  Simit/
+  ...
+```
+
+Veri setinin kaynakları:
+
+- Ş. Kayıkçı, Y. Başol, E. Dörter, "Classification of Turkish Cuisine With Deep Learning on Mobile Platform", UBMK 2019, IEEE.
+- C. Güngör, F. Baltacı, A. Erdem, E. Erdem, "Turkish Cuisine: A Benchmark Dataset with Turkish Meals for Food Recognition", SIU 2017, IEEE.
 
 ## Kurulum ve Çalıştırma
 
