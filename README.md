@@ -68,9 +68,9 @@ Program sınıfları ve resim sayılarını yazar, resimlerin %20'sini teste ay�
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 - [x] En az iki kategorili etiketli bir veri setiyle model eğitildi: 10 yemek, 4.896 resim, test doğruluğu %89,94
-- [ ] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek (görüntü seçme hazır, model açılışta yükleniyor, tahmin yok)
+- [x] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek: model açılışta yükleniyor, Görüntü Seç ile açılan resim hemen modele veriliyor
 - [x] Seçilen görüntü PictureBox'ta gösterilecek: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
-- [ ] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek
+- [x] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek: tahmin edilen yemek, güven yüzdesi ve bir ilerleme çubuğu
 - [ ] Geçersiz/bulunamayan dosya veya model için hata mesajı verilecek (resim olmayan dosya ve bulunamayan model dosyası için mesaj veriliyor)
 
 ## Bilinen Sınırlamalar

@@ -1,3 +1,4 @@
+using System.Drawing.Imaging;
 using Microsoft.ML;
 using Microsoft.ML.Data;
 
@@ -29,5 +30,16 @@ public class Siniflandirici
             Siniflar[i] = ad.ToString();
             i++;
         }
+    }
+
+    public TahminSonucu Tahmin(Bitmap resim)
+    {
+        GoruntuGirdisi girdi = new GoruntuGirdisi();
+        using (MemoryStream akis = new MemoryStream())
+        {
+            resim.Save(akis, ImageFormat.Jpeg);
+            girdi.Resim = akis.ToArray();
+        }
+        return motor.Predict(girdi);
     }
 }

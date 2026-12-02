@@ -55,5 +55,24 @@ public partial class Form1 : Form
         }
         picGoruntu.Image = resim;
         lblDurum.Text = "Görüntü açıldı: " + Path.GetFileName(yol) + " (" + resim.Width + "x" + resim.Height + ")";
+        TahminYap(resim);
+    }
+
+    void TahminYap(Bitmap resim)
+    {
+        if (siniflandirici == null)
+        {
+            MessageBox.Show("Model yüklenemediği için tahmin yapılamıyor.", "Tahmin yapılamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        Cursor = Cursors.WaitCursor;
+        TahminSonucu sonuc = siniflandirici.Tahmin(resim);
+        Cursor = Cursors.Default;
+
+        float guven = sonuc.EnYuksekSkor();
+        lblTahmin.Text = "Tahmin: " + sonuc.TahminEtiket;
+        lblGuven.Text = "Güven: " + guven.ToString("P1");
+        prgGuven.Value = (int)(guven * 100);
     }
 }
