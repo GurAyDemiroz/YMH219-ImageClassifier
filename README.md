@@ -39,8 +39,9 @@ Veri setinin kaynakları:
    ```
    git clone https://github.com/GurAyDemiroz/YMH219-ImageClassifier.git
    ```
-2. `YMH219-ImageClassifier.slnx` dosyasını Visual Studio ile açın (.NET 10 SDK gerekli). NuGet paketleri ilk derlemede otomatik iner.
-3. F5 ile çalıştırın. Komut satırından çalıştırmak için `dotnet run --project YMH219-ImageClassifier` yazmanız yeterli.
+2. TensorFlow için [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) kurulu olmalı. Kurulu değilse model yüklenirken "Tensorflow exception triggered while loading model" hatası alınır.
+3. `YMH219-ImageClassifier.slnx` dosyasını Visual Studio ile açın (.NET 10 SDK gerekli). NuGet paketleri ilk derlemede otomatik iner.
+4. F5 ile çalıştırın. Komut satırından çalıştırmak için `dotnet run --project YMH219-ImageClassifier` yazmanız yeterli.
 
 ### Modeli Yeniden Eğitme
 
@@ -52,6 +53,16 @@ dotnet run --project ModelEgitimi -- veri YMH219-ImageClassifier/Model/model.zip
 
 Program sınıfları ve resim sayılarını yazar, resimlerin %20'sini teste ayırır, MobileNetV2 üzerinde 20 tur transfer öğrenme yapar, her turdan sonra test doğruluğunu gösterir ve sonunda modeli verilen yola kaydeder. Önceden eğitilmiş MobileNetV2 ağı ilk eğitimde internetten indirilir.
 
+## Eğitim Ortamı ve Sonuç
+
+- Bilgisayar: Windows 11 (sanal makine), 8 çekirdekli işlemci, ekran kartı kullanılmadı (CPU)
+- Model: MobileNetV2 üzerine transfer öğrenme, 20 tur
+- Kategori sayısı: 10 (eğitim 3.902 resim, test 994 resim)
+- Eğitim süresi: 4 dk 28 sn
+- Test doğruluğu: %89,94 (en düşük Lahmacun %80,9, en yüksek Yaprak sarma %96,9)
+
+![Model eğitimi](ekran-goruntuleri/model-egitimi.png)
+
 ## Özellikler
 
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
@@ -61,6 +72,11 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [x] Seçilen görüntü PictureBox'ta gösterilecek: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
 - [ ] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek
 - [ ] Geçersiz/bulunamayan dosya veya model için hata mesajı verilecek
+
+## Bilinen Sınırlamalar
+
+- ML.NET önceden eğitilmiş MobileNetV2 dosyasını indirirken hata verebiliyor. O zaman `mobilenet_v2.meta` dosyasını https://aka.ms/mlnet-resources/meta/mobilenet_v2.meta adresinden indirip `%TEMP%\MLNET\` klasörüne koymak gerekiyor.
+- Lahmacun'un resmi az (227) olduğu için en çok o karışıyor. Veri setinde etiketi yanlış birkaç resim de var.
 
 ## Öğrenci
 
