@@ -172,6 +172,7 @@ partial class Form1
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Görüntü Sınıflandırıcı - ML.NET";
+        Shown += Form1_Shown;
         ((System.ComponentModel.ISupportInitialize)picGoruntu).EndInit();
         grpSonuc.ResumeLayout(false);
         grpSonuc.PerformLayout();
