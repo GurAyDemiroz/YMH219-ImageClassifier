@@ -80,6 +80,20 @@ Föydeki asgari gereksinimler:
 - [x] Bir klasördeki tüm görüntüler toplu tahmin ediliyor (Klasörü Tahmin Et). Sonuçlar ayrı bir pencerede dosya, tahmin ve güvenle listeleniyor; açılamayan dosya kırmızı satırda gösteriliyor ve diğerlerine devam ediliyor.
 - [x] Toplu tahmin sonuçları CSV dosyasına kaydediliyor (Sonuçları Kaydet). Ayraç noktalı virgül, dosya UTF-8 olarak kaydediliyor.
 
+## Ekran Görüntüleri
+
+Tahmin (seçilen resim, tahmin edilen yemek, güven ve tüm sınıfların olasılıkları):
+
+![Tahmin](ekran-goruntuleri/tahmin.png)
+
+Klasördeki resimlerin toplu tahmini. `bozuk.jpg` resim olmayan bir dosya, diğerlerine devam ediliyor:
+
+![Toplu tahmin](ekran-goruntuleri/toplu-tahmin.png)
+
+`model.zip` bozuk olduğunda verilen hata. Uygulama kapanmıyor, Klasörü Tahmin Et düğmesi pasif oluyor:
+
+![Model hatası](ekran-goruntuleri/model-hatasi.png)
+
 ## Bilinen Sınırlamalar
 
 - ML.NET önceden eğitilmiş MobileNetV2 dosyasını indirirken hata verebiliyor. O zaman `mobilenet_v2.meta` dosyasını https://aka.ms/mlnet-resources/meta/mobilenet_v2.meta adresinden indirip `%TEMP%\MLNET\` klasörüne koymak gerekiyor.
