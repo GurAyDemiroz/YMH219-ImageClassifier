@@ -1,6 +1,6 @@
 # YMH219 - Image Classifier (ML.NET ile Görüntü Sınıflandırma)
 
-Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Etiketli bir görüntü veri setiyle ML.NET kullanarak bir model eğitilecek, ardından Windows Forms uygulamasında seçilen bir görüntünün hangi kategoriye ait olduğu bu modelle tahmin edilecek.
+Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Türk yemekleri resimleriyle ML.NET kullanarak bir model eğitildi. Windows Forms uygulaması seçilen bir görüntünün hangi yemek olduğunu bu modelle tahmin ediyor ve güven skorunu gösteriyor.
 
 ## Kullanılan Teknolojiler
 
@@ -11,7 +11,7 @@ Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi. Etiketli bir gör
 
 ## Proje Yapısı
 
-- `YMH219-ImageClassifier/` : Windows Forms uygulaması (görüntü seçme, tahmin)
+- `YMH219-ImageClassifier/` : Windows Forms uygulaması (görüntü seçme, tahmin, klasördeki resimleri toplu tahmin, sonuçları CSV'ye kaydetme)
 - `ModelEgitimi/` : modeli eğiten konsol uygulaması. `veri/` klasöründeki her alt klasörü bir sınıf (etiket) olarak okur.
 - `YMH219-ImageClassifier/Model/model.zip` : eğitilmiş model (22 MB). Uygulamayı çalıştırmak için veri setine ya da yeniden eğitime gerek yok.
 
@@ -65,24 +65,26 @@ Program sınıfları ve resim sayılarını yazar, resimlerin %20'sini teste ay�
 
 ## Özellikler
 
-Geliştirme devam ediyor. Föydeki asgari gereksinimler:
+Föydeki asgari gereksinimler:
 
 - [x] En az iki kategorili etiketli bir veri setiyle model eğitildi: 10 yemek, 4.896 resim, test doğruluğu %89,94
-- [x] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek: model açılışta yükleniyor, Görüntü Seç ile açılan resim hemen modele veriliyor
-- [x] Seçilen görüntü PictureBox'ta gösterilecek: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
-- [x] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek: tahmin edilen yemek, güven yüzdesi ve bir ilerleme çubuğu
+- [x] Kullanıcı bir görüntü seçebiliyor ve tahmin edilen kategori gösteriliyor: model açılışta yükleniyor, Görüntü Seç ile açılan resim hemen modele veriliyor
+- [x] Seçilen görüntü PictureBox'ta gösteriliyor: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
+- [x] Tahmin edilen etiket ve güven skoru (olasılık) gösteriliyor: tahmin edilen yemek, güven yüzdesi ve bir ilerleme çubuğu
 - [x] Geçersiz/bulunamayan dosya veya model için hata mesajı veriliyor: resim olmayan ya da bozuk dosya, bulunamayan ya da açılamayan model ve tahmin sırasında çıkan hatalar. Model yüklenemezse uygulama kapanmıyor.
 
 İsteğe bağlı geliştirmeler:
 
+- [x] Üç veya daha fazla kategori: 10 yemek
 - [x] Tüm sınıfların olasılıkları büyükten küçüğe bir listede gösteriliyor
 - [x] Bir klasördeki tüm görüntüler toplu tahmin ediliyor (Klasörü Tahmin Et). Sonuçlar ayrı bir pencerede dosya, tahmin ve güvenle listeleniyor; açılamayan dosya kırmızı satırda gösteriliyor ve diğerlerine devam ediliyor.
-- [x] Toplu tahmin sonuçları CSV dosyasına kaydediliyor (Sonuçları Kaydet). Ayraç noktalı virgül, Excel'de Türkçe karakterler düzgün açılıyor.
+- [x] Toplu tahmin sonuçları CSV dosyasına kaydediliyor (Sonuçları Kaydet). Ayraç noktalı virgül, dosya UTF-8 olarak kaydediliyor.
 
 ## Bilinen Sınırlamalar
 
 - ML.NET önceden eğitilmiş MobileNetV2 dosyasını indirirken hata verebiliyor. O zaman `mobilenet_v2.meta` dosyasını https://aka.ms/mlnet-resources/meta/mobilenet_v2.meta adresinden indirip `%TEMP%\MLNET\` klasörüne koymak gerekiyor.
 - Lahmacun'un resmi az (227) olduğu için en çok o karışıyor. Veri setinde etiketi yanlış birkaç resim de var.
+- Model yalnız bu 10 yemeği tanıyor. Listede olmayan bir yemeği de bunlardan birine benzetiyor (enginar resmi %48,5 ile Çiğ köfte çıktı).
 
 ## Öğrenci
 
