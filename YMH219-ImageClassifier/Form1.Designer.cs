@@ -31,6 +31,7 @@ partial class Form1
         components = new System.ComponentModel.Container();
         picGoruntu = new PictureBox();
         btnGoruntuSec = new Button();
+        btnKlasorTahmin = new Button();
         grpSonuc = new GroupBox();
         lblTahmin = new Label();
         lblGuven = new Label();
@@ -42,6 +43,7 @@ partial class Form1
         statusStrip1 = new StatusStrip();
         lblDurum = new ToolStripStatusLabel();
         openFileDialog1 = new OpenFileDialog();
+        folderBrowserDialog1 = new FolderBrowserDialog();
         ((System.ComponentModel.ISupportInitialize)picGoruntu).BeginInit();
         grpSonuc.SuspendLayout();
         statusStrip1.SuspendLayout();
@@ -67,6 +69,16 @@ partial class Form1
         btnGoruntuSec.Text = "Görüntü Seç";
         btnGoruntuSec.UseVisualStyleBackColor = true;
         btnGoruntuSec.Click += btnGoruntuSec_Click;
+        //
+        // btnKlasorTahmin
+        //
+        btnKlasorTahmin.Location = new Point(172, 424);
+        btnKlasorTahmin.Name = "btnKlasorTahmin";
+        btnKlasorTahmin.Size = new Size(150, 40);
+        btnKlasorTahmin.TabIndex = 4;
+        btnKlasorTahmin.Text = "Klasörü Tahmin Et";
+        btnKlasorTahmin.UseVisualStyleBackColor = true;
+        btnKlasorTahmin.Click += btnKlasorTahmin_Click;
         //
         // grpSonuc
         //
@@ -158,6 +170,11 @@ partial class Form1
         openFileDialog1.Filter = "Resim Dosyaları|*.jpg;*.jpeg;*.png;*.bmp|Tüm Dosyalar|*.*";
         openFileDialog1.Title = "Görüntü Seç";
         //
+        // folderBrowserDialog1
+        //
+        folderBrowserDialog1.Description = "Tahmin edilecek resimlerin bulunduğu klasörü seçin";
+        folderBrowserDialog1.UseDescriptionForTitle = true;
+        //
         // Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -165,6 +182,7 @@ partial class Form1
         ClientSize = new Size(900, 500);
         Controls.Add(picGoruntu);
         Controls.Add(btnGoruntuSec);
+        Controls.Add(btnKlasorTahmin);
         Controls.Add(grpSonuc);
         Controls.Add(statusStrip1);
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -186,6 +204,7 @@ partial class Form1
 
     private PictureBox picGoruntu;
     private Button btnGoruntuSec;
+    private Button btnKlasorTahmin;
     private GroupBox grpSonuc;
     private Label lblTahmin;
     private Label lblGuven;
@@ -197,4 +216,5 @@ partial class Form1
     private StatusStrip statusStrip1;
     private ToolStripStatusLabel lblDurum;
     private OpenFileDialog openFileDialog1;
+    private FolderBrowserDialog folderBrowserDialog1;
 }

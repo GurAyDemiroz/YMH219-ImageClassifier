@@ -76,6 +76,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 İsteğe bağlı geliştirmeler:
 
 - [x] Tüm sınıfların olasılıkları büyükten küçüğe bir listede gösteriliyor
+- [x] Bir klasördeki tüm görüntüler toplu tahmin ediliyor (Klasörü Tahmin Et). Sonuçlar ayrı bir pencerede dosya, tahmin ve güvenle listeleniyor; açılamayan dosya kırmızı satırda gösteriliyor ve diğerlerine devam ediliyor.
 
 ## Bilinen Sınırlamalar
 
