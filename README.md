@@ -71,7 +71,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [x] Kullanıcı bir görüntü seçebilecek ve tahmin edilen kategori gösterilecek: model açılışta yükleniyor, Görüntü Seç ile açılan resim hemen modele veriliyor
 - [x] Seçilen görüntü PictureBox'ta gösterilecek: Görüntü Seç ile jpg, png ve bmp dosyaları açılıyor, resim olmayan bir dosya seçilirse hata mesajı veriliyor
 - [x] Tahmin edilen etiket ve güven skoru (olasılık) gösterilecek: tahmin edilen yemek, güven yüzdesi ve bir ilerleme çubuğu
-- [ ] Geçersiz/bulunamayan dosya veya model için hata mesajı verilecek (resim olmayan dosya ve bulunamayan model dosyası için mesaj veriliyor)
+- [x] Geçersiz/bulunamayan dosya veya model için hata mesajı veriliyor: resim olmayan ya da bozuk dosya, bulunamayan ya da açılamayan model ve tahmin sırasında çıkan hatalar. Model yüklenemezse uygulama kapanmıyor.
 
 İsteğe bağlı geliştirmeler:
 

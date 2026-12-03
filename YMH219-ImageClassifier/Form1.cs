@@ -23,8 +23,8 @@ public partial class Form1 : Form
         }
         catch (Exception hata)
         {
-            MessageBox.Show(hata.Message, "Model yüklenemedi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            lblDurum.Text = "Model yüklenemedi.";
+            MessageBox.Show(HataMetni(hata), "Model yüklenemedi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Model yüklenemedi. Görüntüler açılabilir ama tahmin yapılamaz.";
         }
         Cursor = Cursors.Default;
     }
@@ -60,15 +60,29 @@ public partial class Form1 : Form
 
     void TahminYap(Bitmap resim)
     {
+        SonucuTemizle();
         if (siniflandirici == null)
         {
             MessageBox.Show("Model yüklenemediği için tahmin yapılamıyor.", "Tahmin yapılamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
+        TahminSonucu sonuc;
         Cursor = Cursors.WaitCursor;
-        TahminSonucu sonuc = siniflandirici.Tahmin(resim);
-        Cursor = Cursors.Default;
+        try
+        {
+            sonuc = siniflandirici.Tahmin(resim);
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show(HataMetni(hata), "Tahmin yapılamadı", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            lblDurum.Text = "Tahmin yapılamadı.";
+            return;
+        }
+        finally
+        {
+            Cursor = Cursors.Default;
+        }
 
         float guven = sonuc.EnYuksekSkor();
         lblTahmin.Text = "Tahmin: " + sonuc.TahminEtiket;
@@ -90,5 +104,26 @@ public partial class Form1 : Form
             satir.SubItems.Add(siraliSkorlar[i].ToString("P1"));
             lvSkorlar.Items.Add(satir);
         }
+    }
+
+    void SonucuTemizle()
+    {
+        lblTahmin.Text = "Tahmin: -";
+        lblGuven.Text = "Güven: -";
+        prgGuven.Value = 0;
+        lvSkorlar.Items.Clear();
+    }
+
+    // Asıl sebep çoğu zaman iç hatada yazıyor (ör. TensorFlow DLL'i yüklenemedi)
+    string HataMetni(Exception hata)
+    {
+        string metin = hata.Message;
+        Exception? ic = hata.InnerException;
+        while (ic != null)
+        {
+            metin += "\n\nAyrıntı: " + ic.Message;
+            ic = ic.InnerException;
+        }
+        return metin;
     }
 }

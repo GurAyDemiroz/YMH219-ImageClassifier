@@ -18,8 +18,16 @@ public class Siniflandirici
             throw new FileNotFoundException("Model dosyası bulunamadı: " + modelYolu);
         }
 
-        ITransformer model = ml.Model.Load(modelYolu, out DataViewSchema sema);
-        motor = ml.Model.CreatePredictionEngine<GoruntuGirdisi, TahminSonucu>(model);
+        try
+        {
+            ITransformer model = ml.Model.Load(modelYolu, out DataViewSchema sema);
+            motor = ml.Model.CreatePredictionEngine<GoruntuGirdisi, TahminSonucu>(model);
+        }
+        catch (Exception hata)
+        {
+            throw new Exception("Model dosyası açılamadı: " + Path.GetFileName(modelYolu)
+                + "\nDosya bozuk olabilir ya da Visual C++ Redistributable (x64) kurulu olmayabilir.", hata);
+        }
 
         VBuffer<ReadOnlyMemory<char>> adlar = default;
         motor.OutputSchema["Score"].GetSlotNames(ref adlar);
