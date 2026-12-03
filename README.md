@@ -77,6 +77,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 - [x] Tüm sınıfların olasılıkları büyükten küçüğe bir listede gösteriliyor
 - [x] Bir klasördeki tüm görüntüler toplu tahmin ediliyor (Klasörü Tahmin Et). Sonuçlar ayrı bir pencerede dosya, tahmin ve güvenle listeleniyor; açılamayan dosya kırmızı satırda gösteriliyor ve diğerlerine devam ediliyor.
+- [x] Toplu tahmin sonuçları CSV dosyasına kaydediliyor (Sonuçları Kaydet). Ayraç noktalı virgül, Excel'de Türkçe karakterler düzgün açılıyor.
 
 ## Bilinen Sınırlamalar
 

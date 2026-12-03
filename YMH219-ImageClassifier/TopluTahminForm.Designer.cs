@@ -35,7 +35,9 @@ partial class TopluTahminForm
         colTahmin = new ColumnHeader();
         colGuven = new ColumnHeader();
         colNot = new ColumnHeader();
+        btnKaydet = new Button();
         btnKapat = new Button();
+        saveFileDialog1 = new SaveFileDialog();
         SuspendLayout();
         //
         // lblKlasor
@@ -89,15 +91,32 @@ partial class TopluTahminForm
         colNot.Text = "Not";
         colNot.Width = 240;
         //
+        // btnKaydet
+        //
+        btnKaydet.Location = new Point(12, 414);
+        btnKaydet.Name = "btnKaydet";
+        btnKaydet.Size = new Size(150, 34);
+        btnKaydet.TabIndex = 3;
+        btnKaydet.Text = "Sonuçları Kaydet";
+        btnKaydet.UseVisualStyleBackColor = true;
+        btnKaydet.Click += btnKaydet_Click;
+        //
         // btnKapat
         //
         btnKapat.Location = new Point(568, 414);
         btnKapat.Name = "btnKapat";
         btnKapat.Size = new Size(120, 34);
-        btnKapat.TabIndex = 3;
+        btnKapat.TabIndex = 4;
         btnKapat.Text = "Kapat";
         btnKapat.UseVisualStyleBackColor = true;
         btnKapat.Click += btnKapat_Click;
+        //
+        // saveFileDialog1
+        //
+        saveFileDialog1.DefaultExt = "csv";
+        saveFileDialog1.FileName = "tahminler.csv";
+        saveFileDialog1.Filter = "CSV Dosyası|*.csv";
+        saveFileDialog1.Title = "Sonuçları Kaydet";
         //
         // TopluTahminForm
         //
@@ -107,6 +126,7 @@ partial class TopluTahminForm
         Controls.Add(lblKlasor);
         Controls.Add(lblOzet);
         Controls.Add(lvSonuclar);
+        Controls.Add(btnKaydet);
         Controls.Add(btnKapat);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
@@ -127,5 +147,7 @@ partial class TopluTahminForm
     private ColumnHeader colTahmin;
     private ColumnHeader colGuven;
     private ColumnHeader colNot;
+    private Button btnKaydet;
     private Button btnKapat;
+    private SaveFileDialog saveFileDialog1;
 }
